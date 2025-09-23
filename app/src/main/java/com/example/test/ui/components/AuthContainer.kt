@@ -24,6 +24,7 @@ fun AuthContainer(
     subtitle: String,
     functionTitle: String? = null,
     onBack: (() -> Unit)? = null,
+    gradientColors: List<Color> = listOf(Color(0xFF4C80FF), Color(0xFFA847FF)),
     content: @Composable ColumnScope.() -> Unit
 ) {
     Column(
@@ -31,7 +32,7 @@ fun AuthContainer(
             .fillMaxSize()
             .background(Color.White)
     ) {
-        //Header
+        // Header
         Box(
             modifier = Modifier
                 .fillMaxWidth()
@@ -39,7 +40,7 @@ fun AuthContainer(
                 .background(Color(0xFFD9D9D9))
         )
 
-        //Title chức năng
+        // Title chức năng
         Row(
             modifier = Modifier
                 .fillMaxWidth()
@@ -66,15 +67,13 @@ fun AuthContainer(
 
         Spacer(Modifier.height(16.dp))
 
-        //Logo
+        // Logo
         Box(
             modifier = Modifier
                 .align(Alignment.CenterHorizontally)
                 .size(100.dp)
                 .background(
-                    brush = Brush.verticalGradient(
-                        listOf(Color(0xFF4C80FF), Color(0xFFA847FF))
-                    ),
+                    brush = Brush.verticalGradient(gradientColors), // 👈 dùng tham số
                     shape = CircleShape
                 ),
             contentAlignment = Alignment.Center
@@ -89,14 +88,14 @@ fun AuthContainer(
 
         Spacer(Modifier.height(48.dp))
 
-        //Title & subtitle
+        // Title & subtitle
         Text(title, fontSize = 28.sp, fontWeight = FontWeight.Bold, modifier = Modifier.align(Alignment.CenterHorizontally))
         Spacer(Modifier.height(4.dp))
         Text(subtitle, fontSize = 16.sp, color = Color.Gray, modifier = Modifier.align(Alignment.CenterHorizontally))
 
         Spacer(Modifier.height(80.dp))
 
-        //Content
+        // Content
         Column(
             modifier = Modifier
                 .fillMaxWidth()

@@ -9,28 +9,28 @@ import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.example.test.R
 import com.example.test.ui.components.AuthContainer
+import com.example.test.ui.theme.AppGradient
 
 @Composable
 fun PhoneLoginScreen(
     onBack: () -> Unit = {},
-    onVerify: () -> Unit = {},
-    onResend: () -> Unit = {}
+    onRequestOtp: (String) -> Unit = {}
 ) {
     var phone by remember { mutableStateOf("") }
 
     AuthContainer(
         iconRes = R.drawable.ic_phone,
         title = "Đăng nhập",
-        subtitle = "Nhập SĐT để nhận mã",
+        subtitle = "Nhập số điện thoại",
         onBack = onBack
     ) {
+        // Container form
         Surface(
             shape = RoundedCornerShape(20.dp),
             border = BorderStroke(1.dp, Color(0xFFD9D9D9)),
@@ -41,6 +41,7 @@ fun PhoneLoginScreen(
                 modifier = Modifier.padding(20.dp),
                 verticalArrangement = Arrangement.spacedBy(16.dp)
             ) {
+                // TextField nhập SĐT
                 OutlinedTextField(
                     value = phone,
                     onValueChange = { phone = it },
@@ -48,7 +49,7 @@ fun PhoneLoginScreen(
                         .fillMaxWidth()
                         .defaultMinSize(minHeight = 56.dp),
                     shape = RoundedCornerShape(12.dp),
-                    placeholder = { Text("Số điện thoại") },
+                    placeholder = { Text("Số điện thoại", color = Color.DarkGray, fontSize = 14.sp) },
                     leadingIcon = {
                         Icon(
                             painter = painterResource(id = R.drawable.ic_phone),
@@ -58,12 +59,17 @@ fun PhoneLoginScreen(
                     colors = TextFieldDefaults.colors(
                         focusedContainerColor = Color(0xFFD9D9D9),
                         unfocusedContainerColor = Color(0xFFD9D9D9),
+                        disabledContainerColor = Color(0xFFD9D9D9),
+                        focusedIndicatorColor = Color.Transparent,
+                        unfocusedIndicatorColor = Color.Transparent,
+                        disabledIndicatorColor = Color.Transparent,
                         cursorColor = Color.Black
                     )
                 )
 
+                // Button nhận mã xác thực
                 Button(
-                    onClick = { onVerify() },
+                    onClick = { onRequestOtp(phone) }, // 🔹 truyền số điện thoại sang OTP
                     modifier = Modifier
                         .fillMaxWidth()
                         .height(48.dp),
@@ -74,23 +80,14 @@ fun PhoneLoginScreen(
                         modifier = Modifier
                             .fillMaxSize()
                             .background(
-                                brush = Brush.horizontalGradient(
-                                    listOf(Color(0xFF4C80FF), Color(0xFFA847FF))
-                                ),
+                                brush = AppGradient.BluePurple, // dùng gradient.kt
                                 shape = RoundedCornerShape(24.dp)
                             ),
                         contentAlignment = Alignment.Center
                     ) {
-                        Text("Gửi mã xác thực", color = Color.White, fontSize = 16.sp)
+                        Text("Nhận mã xác thực", color = Color.White, fontSize = 16.sp)
                     }
                 }
-
-                Text(
-                    "Không nhận được mã?",
-                    color = Color(0xFF1877F2),
-                    fontSize = 14.sp,
-                    modifier = Modifier.clickable { onResend() }
-                )
             }
         }
     }

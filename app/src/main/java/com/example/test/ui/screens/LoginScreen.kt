@@ -10,7 +10,6 @@ import androidx.compose.material3.*
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.font.FontWeight
@@ -18,6 +17,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.example.test.R
 import com.example.test.ui.components.AuthContainer
+import com.example.test.ui.theme.AppGradient
 
 @Composable
 fun LoginScreen(
@@ -29,10 +29,7 @@ fun LoginScreen(
         iconRes = R.drawable.piggy,
         title = "Chào mừng",
         subtitle = "Đăng nhập để quản lý tài chính của bạn"
-    )
-
-
-    {
+    ) {
         // 🔹 Login email + phone
         Surface(
             shape = RoundedCornerShape(20.dp),
@@ -57,9 +54,7 @@ fun LoginScreen(
                         modifier = Modifier
                             .fillMaxSize()
                             .background(
-                                brush = Brush.horizontalGradient(
-                                    listOf(Color(0xFF4C80FF), Color(0xFFA847FF))
-                                ),
+                                brush = AppGradient.BluePurple,
                                 shape = RoundedCornerShape(24.dp)
                             ),
                         contentAlignment = Alignment.Center
