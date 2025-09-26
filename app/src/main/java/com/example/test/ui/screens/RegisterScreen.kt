@@ -35,7 +35,6 @@ fun RegisterScreen(
         subtitle = "Tạo tài khoản mới",
         onBack = onBack
     ) {
-        // 🔹 Container form
         Surface(
             shape = RoundedCornerShape(20.dp),
             border = BorderStroke(1.dp, Color(0xFFD9D9D9)),
